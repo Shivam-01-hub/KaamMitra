@@ -9,7 +9,7 @@
 
 KaamMitra began as an empty Git repository and was developed into a React/Vite frontend connected to a Django REST Framework API backed by SQLite. The implemented demonstration flow supports customer and contractor accounts, local project discovery, job posting, quotations, hiring, status changes, and reviews.
 
-Dependencies were installed, migrations applied, six backend tests passed, and the Vite production build completed. The frontend was also opened in a browser and observed loading jobs from the live API. A localhost connection-refused report was resolved by restarting both development servers. Later, a GitHub push was requested, but the workspace had no configured Git remote or commits and could not resolve `github.com`. No push or GitHub authentication attempt succeeded. The remote repository must therefore not be described as updated by this work.
+Dependencies were installed, migrations applied, six backend tests passed, and the Vite production build completed. The frontend was also opened in a browser and observed loading jobs from the live API. A localhost connection-refused report was resolved by restarting both development servers. A local root commit was later created (`eb00c11`, “Build KaamMitra MVP and add evidence pack”) and the requested GitHub URL was configured as `origin`. A push was not completed: the workspace could not resolve `github.com`. No GitHub authentication attempt succeeded, and the remote repository must not be described as updated by this work.
 
 ## Lifecycle evidence
 
@@ -188,9 +188,11 @@ Prepare the source for the requested GitHub repository and verify the delivery s
 
 - Inspected the Git branch and working tree.
 - Checked Git author configuration; it was set to `Shivam Kumar Gupta` and `shivam89607512@gmail.com`.
-- Checked the remote list; there was no configured remote.
+- The initial remote check returned no configured remotes; then configured `origin` as the user-provided GitHub URL.
 - Updated ignore rules and checked that `node_modules`, `dist`, the SQLite database, `.env`, and `.venv` are ignored.
 - Attempted to inspect the requested GitHub refs with `git ls-remote`.
+- Staged the source files and evidence documents, reviewed the staged path list and ran `git diff --cached --check`.
+- Created local root commit `eb00c11` (`Build KaamMitra MVP and add evidence pack`).
 
 **Prompt used (user prompt excerpts)**
 
@@ -202,11 +204,11 @@ Prepare the source for the requested GitHub repository and verify the delivery s
 **Actual delivery state**
 
 - Branch: `master`.
-- Local Git history: no commits existed at inspection time; no commit hash is available.
-- Configured remotes: none.
+- Local branch: `master`; local root commit: `eb00c11`.
+- Configured remote: `origin https://github.com/Shivam-01-hub/KaamMitra.git`.
 - GitHub check: `fatal: unable to access 'https://github.com/Shivam-01-hub/KaamMitra.git/': Could not resolve host: github.com`.
 - No authentication error was returned; GitHub authentication was not reached because DNS resolution failed.
-- No commit or push was completed in the observed history. The evidence pack and `AGENTS.md` are not verified as uploaded to GitHub.
+- The local commit was created, but no push completed. The evidence pack and `AGENTS.md` are not verified as uploaded to GitHub.
 
 **Secret-safety evidence**
 
@@ -215,6 +217,7 @@ Prepare the source for the requested GitHub repository and verify the delivery s
 - The project settings still include a development-only fallback secret string. Set `DJANGO_SECRET_KEY` to a unique secret through an ignored `.env` file for local use and never use the fallback or demo credentials in production.
 - The demo-data command was subsequently changed to generate and print a temporary random shared password when run; it is not a password committed in source. Synthetic test-only password values remain in the API tests.
 - The GitHub push could not be verified, so no claim is made about the repository’s current contents.
+- The staged-file review found no matching AWS access-key, private-key, or high-entropy `sk-...` patterns, and the previous fixed demo password was removed before the local commit. This was a targeted pattern scan, not a full security audit. Synthetic test-only passwords remain in `backend/marketplace/tests.py`.
 
 **Evidence references:** `git status --short --branch`, `git remote -v`, `git config --get user.name`, `git config --get user.email`, `git check-ignore -v ...`, and `git ls-remote ...` output in this conversation.
 
@@ -259,7 +262,7 @@ Identify repeatable local workflows and distinguish them from automation that ha
 | Date | 2026-12-17, provided by the workspace environment. |
 | Time zone | Asia/Calcutta, provided by the workspace environment. |
 | Per-task timestamps | Not available. Django development-server output included local timestamps 14:14:26 and 14:30:03 on 2026-12-17; these are server startup times, not timestamps for each lifecycle stage. |
-| Git commit references | None; no local commit existed at the observed Git inspection. |
+| Git commit references | Local root commit `eb00c11` (`Build KaamMitra MVP and add evidence pack`); not pushed. |
 | Screenshots | Not available as saved files. Browser UI was observed through live accessibility/DOM snapshots. |
 | Persisted test/build log files | Not available. Command output was captured in this conversation. |
 | Authentication errors | None observed for GitHub; the GitHub request failed before authentication due to DNS resolution. |
