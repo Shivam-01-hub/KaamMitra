@@ -217,7 +217,7 @@ Prepare the source for the requested GitHub repository and verify the delivery s
 - The project settings still include a development-only fallback secret string. Set `DJANGO_SECRET_KEY` to a unique secret through an ignored `.env` file for local use and never use the fallback or demo credentials in production.
 - The demo-data command was subsequently changed to generate and print a temporary random shared password when run; it is not a password committed in source. Synthetic test-only password values remain in the API tests.
 - The GitHub push could not be verified, so no claim is made about the repository’s current contents.
-- The staged-file review found no matching AWS access-key, private-key, or high-entropy `sk-...` patterns, and the previous fixed demo password was removed before the local commit. This was a targeted pattern scan, not a full security audit. Synthetic test-only passwords remain in `backend/marketplace/tests.py`.
+- The staged-file review found no matching AWS access-key, private-key, or high-entropy `sk-...` patterns. Fixed demo and test password literals were replaced with runtime-generated temporary values. This was a targeted pattern scan, not a full security audit.
 
 **Evidence references:** `git status --short --branch`, `git remote -v`, `git config --get user.name`, `git config --get user.email`, `git check-ignore -v ...`, and `git ls-remote ...` output in this conversation.
 

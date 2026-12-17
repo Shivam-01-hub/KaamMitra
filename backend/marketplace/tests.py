@@ -1,3 +1,4 @@
+import secrets
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from rest_framework.test import APIClient
@@ -5,23 +6,26 @@ from .models import Bid, Job
 class MarketplaceApiTests(TestCase):
     def setUp(self):
         User = get_user_model()
-        self.customer = User.objects.create_user(username="customer", password="strongpass123", role="customer", city="Lucknow")
-        self.contractor = User.objects.create_user(username="contractor", password="strongpass123", role="contractor", city="Lucknow")
+        self.test_password = secrets.token_urlsafe(18)
+        self.customer = User.objects.create_user(username="customer", password=self.test_password, role="customer", city="Lucknow")
+        self.contractor = User.objects.create_user(username="contractor", password=self.test_password, role="contractor", city="Lucknow")
         self.job = Job.objects.create(customer=self.customer, title="Paint a home", description="Two bedrooms", category="Painting", city="Lucknow", budget=15000)
         self.client = APIClient()
     def test_register_hides_password_and_creates_customer(self):
-        response = self.client.post("/api/auth/register/", {"username":"newperson", "password":"strongpass123", "email":"new@example.in", "role":"customer", "city":"Jaipur"})
+        password = secrets.token_urlsafe(18)
+        response = self.client.post("/api/auth/register/", {"username":"newperson", "password":password, "email":"new@example.in", "role":"customer", "city":"Jaipur"})
         self.assertEqual(response.status_code, 201)
         self.assertNotIn("password", response.data["user"])
-        login = self.client.post("/api/auth/login/", {"username":"newperson", "password":"strongpass123"})
+        login = self.client.post("/api/auth/login/", {"username":"newperson", "password":password})
         self.assertEqual(login.status_code, 200)
         self.assertTrue(login.data["token"])
         self.assertEqual(login.data["user"]["role"], "customer")
     def test_contractor_registration_creates_profile_and_login_works(self):
-        response = self.client.post("/api/auth/register/", {"username":"newpro", "password":"strongpass123", "email":"pro@example.in", "role":"contractor", "city":"Lucknow"})
+        password = secrets.token_urlsafe(18)
+        response = self.client.post("/api/auth/register/", {"username":"newpro", "password":password, "email":"pro@example.in", "role":"contractor", "city":"Lucknow"})
         self.assertEqual(response.status_code, 201)
         self.assertTrue(hasattr(get_user_model().objects.get(username="newpro"), "contractor_profile"))
-        login = self.client.post("/api/auth/login/", {"username":"newpro", "password":"strongpass123"})
+        login = self.client.post("/api/auth/login/", {"username":"newpro", "password":password})
         self.assertEqual(login.status_code, 200)
         self.assertEqual(login.data["user"]["role"], "contractor")
     def test_customer_can_post_job(self):
