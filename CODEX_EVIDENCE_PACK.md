@@ -262,7 +262,7 @@ Identify repeatable local workflows and distinguish them from automation that ha
 | Date | 2026-12-17, provided by the workspace environment. |
 | Time zone | Asia/Calcutta, provided by the workspace environment. |
 | Per-task timestamps | Not available. Django development-server output included local timestamps 14:14:26 and 14:30:03 on 2026-12-17; these are server startup times, not timestamps for each lifecycle stage. |
-| Git commit references | Local root commit `eb00c11` (`Build KaamMitra MVP and add evidence pack`); not pushed. |
+| Git commit references | Local commits: `eb00c11` (source and first evidence pack), `84ac2b7` (delivery status), and `877fb7d` (runtime-generated test credentials); not pushed. |
 | Screenshots | Not available as saved files. Browser UI was observed through live accessibility/DOM snapshots. |
 | Persisted test/build log files | Not available. Command output was captured in this conversation. |
 | Authentication errors | None observed for GitHub; the GitHub request failed before authentication due to DNS resolution. |
