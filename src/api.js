@@ -1,4 +1,4 @@
-const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api'
+const API = (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api').replace(/\/$/, '')
 export const token = () => localStorage.getItem('km_token')
 async function request(path, options = {}) {
   const headers = { 'Content-Type': 'application/json', ...(token() ? { Authorization: `Token ${token()}` } : {}), ...options.headers }

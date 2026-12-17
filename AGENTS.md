@@ -32,7 +32,7 @@ npm install
 npm run dev
 ```
 
-Vite defaults to `http://localhost:5173/`; the API defaults to `http://127.0.0.1:8000/api`. Django CORS defaults allow both localhost frontend hostnames. Set `VITE_API_URL` in a root `.env` only when the API uses a different URL.
+Vite defaults to `http://localhost:5173/`; the API defaults to `http://127.0.0.1:8000/api`. Django CORS and CSRF defaults allow both localhost frontend hostnames. Set `VITE_API_BASE_URL` in a root `.env` only when the API uses a different URL.
 
 In restricted Windows terminal environments where Django's color detection fails reading the Console registry, set `$env:ANSICON='1'` in the backend terminal before starting `runserver`. This is a local terminal workaround, not an application setting.
 
@@ -64,6 +64,8 @@ Create schema changes with `python manage.py makemigrations marketplace`, inspec
 - `.env.example` files must contain placeholders only. `.gitignore` is the source of truth for excluded local files.
 - `DJANGO_SECRET_KEY` must be set to a unique secret outside the repository for any non-demo environment. Never use the development fallback or seeded demo passwords in production.
 - The demo seed command generates a temporary shared password and prints it for local testing; do not persist it in source or use seeded accounts in production.
+- Production must set `DJANGO_ENV=production`, `DJANGO_DEBUG=false`, a secret `DJANGO_SECRET_KEY`, `DATABASE_URL`, and exact comma-separated `CORS_ALLOWED_ORIGINS` and `CSRF_TRUSTED_ORIGINS`. Render's external hostname is added to `ALLOWED_HOSTS`; never use wildcard origins or hosts.
+- Keep Render configuration in `render.yaml`, Vercel SPA rewrites in `vercel.json`, and the public API URL in Vercel's `VITE_API_BASE_URL`. Never put secrets in `VITE_*` variables.
 
 ## Tests and claims
 
