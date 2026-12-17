@@ -9,7 +9,7 @@
 
 KaamMitra began as an empty Git repository and was developed into a React/Vite frontend connected to a Django REST Framework API backed by SQLite. The implemented demonstration flow supports customer and contractor accounts, local project discovery, job posting, quotations, hiring, status changes, and reviews.
 
-Dependencies were installed, migrations applied, six backend tests passed, and the Vite production build completed. The frontend was also opened in a browser and observed loading jobs from the live API. A localhost connection-refused report was resolved by restarting both development servers. The project was committed locally and pushed without force to the requested GitHub repository. Git reported creation of `origin/master` and set the upstream. A subsequent `ls-remote` read-back attempt hit an intermittent DNS failure; the successful push receipt is the available remote verification evidence. No GitHub authentication error was reported.
+Dependencies were installed, migrations applied, six backend tests passed, and the Vite production build completed. The frontend was also opened in a browser and observed loading jobs from the live API. A localhost connection-refused report was resolved by restarting both development servers. The project was committed locally and pushed without force to the requested GitHub repository. Git reported creation of `origin/master`, and a later push advanced it. A post-push `ls-remote` retry returned the same `master` commit as local HEAD. One earlier read-back intermittently failed DNS. No GitHub authentication error was reported.
 
 ## Lifecycle evidence
 
@@ -195,6 +195,7 @@ Prepare the source for the requested GitHub repository and verify the delivery s
 - Created local root commit `eb00c11` (`Build KaamMitra MVP and add evidence pack`).
 - Pushed `master` using `git push --set-upstream origin master`; Git returned `* [new branch] master -> master` and confirmed upstream tracking.
 - Tried a post-push `git ls-remote origin refs/heads/master`; this later read-back failed because DNS could not resolve `github.com`.
+- After a subsequent documentation update was pushed, retried the remote read-back successfully; the returned `master` hash matched local HEAD.
 
 **Prompt used (user prompt excerpts)**
 
@@ -206,12 +207,12 @@ Prepare the source for the requested GitHub repository and verify the delivery s
 **Actual delivery state**
 
 - Branch: `master`.
-- Local branch: `master`; latest commit at push time: `a0b3f4e`.
+- Local branch: `master`; the remote read-back matched local `HEAD` at `c91c624` during the verification check.
 - Configured remote: `origin https://github.com/Shivam-01-hub/KaamMitra.git`.
-- Push result: successful command response created the remote `master` branch and set `origin/master` as upstream.
-- Follow-up read-back: DNS resolution failed on a later `git ls-remote`; remote HEAD was not independently re-read after the push.
+- Push results: the initial push created `master`; a later non-force push advanced it to `c91c624`.
+- Follow-up read-back: `git ls-remote origin refs/heads/master` returned `c91c624b4d9805b31e0e2a66533c4abc506191c2`, matching local HEAD.
 - No authentication error was returned.
-- The evidence pack and `AGENTS.md` were included in the pushed commit `a0b3f4e`.
+- The evidence pack and `AGENTS.md` are included in the verified remote `master` branch.
 
 **Secret-safety evidence**
 
@@ -219,7 +220,7 @@ Prepare the source for the requested GitHub repository and verify the delivery s
 - The committed environment examples contain placeholders, not usable credentials.
 - The project settings still include a development-only fallback secret string. Set `DJANGO_SECRET_KEY` to a unique secret through an ignored `.env` file for local use and never use the fallback or demo credentials in production.
 - The demo-data command generates and prints a temporary random shared password only when run; no fixed demo password is committed in source. Test passwords are generated at runtime in the isolated test database.
-- Git's successful push response confirmed that the remote `master` branch was created and set as upstream. A later independent `ls-remote` read-back was blocked by DNS, so that separate read-back is unavailable.
+- Git's push responses and matching `ls-remote` read-back confirmed the remote `master` branch. One earlier verification attempt was blocked by an intermittent DNS failure.
 - The staged-file review found no matching AWS access-key, private-key, or high-entropy `sk-...` patterns. Fixed demo and test password literals were replaced with runtime-generated temporary values. This was a targeted pattern scan, not a full security audit.
 
 **Evidence references:** `git status --short --branch`, `git remote -v`, `git config --get user.name`, `git config --get user.email`, `git check-ignore -v ...`, and `git ls-remote ...` output in this conversation.
@@ -250,7 +251,7 @@ Identify repeatable local workflows and distinguish them from automation that ha
 **Automation not present**
 
 - No GitHub Actions workflow, CI pipeline, deployment automation, scheduled job, or automated release was created or observed.
-- No successful push was available to trigger remote automation.
+- No GitHub Actions workflow or other remote automation exists in the project, so the successful push did not trigger CI or deployment.
 
 **Evidence references:** `backend/marketplace/management/commands/seed_demo.py`, `backend/marketplace/tests.py`, and `package.json`.
 
@@ -265,7 +266,7 @@ Identify repeatable local workflows and distinguish them from automation that ha
 | Date | 2026-12-17, provided by the workspace environment. |
 | Time zone | Asia/Calcutta, provided by the workspace environment. |
 | Per-task timestamps | Not available. Django development-server output included local timestamps 14:14:26 and 14:30:03 on 2026-12-17; these are server startup times, not timestamps for each lifecycle stage. |
-| Git commit references | `eb00c11` (source and first evidence pack), `84ac2b7` (delivery status), `877fb7d` (runtime-generated test credentials), and `a0b3f4e` (evidence commit references); the normal push of `master` succeeded. |
+| Git commit references | `eb00c11` (source and first evidence pack), `84ac2b7` (delivery status), `877fb7d` (runtime-generated test credentials), `a0b3f4e` (evidence commit references), and `c91c624` (remote read-back matched local HEAD at the verification check). |
 | Screenshots | Not available as saved files. Browser UI was observed through live accessibility/DOM snapshots. |
 | Persisted test/build log files | Not available. Command output was captured in this conversation. |
 | Authentication errors | None reported by the successful push command. |
