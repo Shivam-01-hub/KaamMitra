@@ -53,9 +53,9 @@ The repository includes a Render Blueprint (`render.yaml`) for the Django API an
 
 ### Deploy the API and database on Render
 
-1. Push this repository to GitHub and sign in to [Render](https://render.com/).
-2. Choose **New → Blueprint**, connect `Shivam-01-hub/KaamMitra`, and select `render.yaml` on the `master` branch. Review the database plan and any billing shown by Render before applying the Blueprint.
-3. Set the prompted `CORS_ALLOWED_ORIGINS` and `CSRF_TRUSTED_ORIGINS` to the exact HTTPS frontend origin, for example `https://<your-vercel-project>.vercel.app` (no path or trailing slash). Do not use `*`. Add exact preview origins only if those deployments need API access.
+1. Create/import the Vercel project first as described below, then note its assigned `.vercel.app` hostname. Its first build can succeed before the API is configured; API requests will work after the remaining steps.
+2. Sign in to [Render](https://render.com/), choose **New → Blueprint**, connect `Shivam-01-hub/KaamMitra`, and select `render.yaml` on the `master` branch. Review the database plan and any billing shown by Render before applying the Blueprint.
+3. Set the prompted `CORS_ALLOWED_ORIGINS` and `CSRF_TRUSTED_ORIGINS` to the exact HTTPS Vercel origin (the hostname from step 1, no path or trailing slash). Do not use `*`. Add exact preview origins only if those deployments need API access.
 4. Apply the Blueprint. Render generates `DJANGO_SECRET_KEY`, provisions `DATABASE_URL` from PostgreSQL, detects its service hostname for Django `ALLOWED_HOSTS`, collects static assets, and runs migrations when the web service starts. The API base URL will be `https://<your-render-service>.onrender.com/api`.
 5. Check `/api/jobs/` on the Render host and review service logs. To create an admin account, open the Render Shell and run `python manage.py createsuperuser`. Do not seed demo accounts in production.
 
@@ -63,11 +63,10 @@ Production settings require `DJANGO_ENV=production`, `DJANGO_DEBUG=false`, `DATA
 
 ### Deploy the frontend on Vercel
 
-1. Sign in to [Vercel](https://vercel.com/) and import `Shivam-01-hub/KaamMitra` from GitHub.
-2. Keep the project root as the repository root. Vercel detects Vite; use build command `npm run build` and output directory `dist`.
-3. Set `VITE_API_BASE_URL` to the Render API URL ending in `/api`. Set it for Production (and Preview if needed), then deploy or redeploy.
-4. `VITE_` variables are embedded in browser code at build time. Put only the public API base URL there, never credentials or secrets.
-5. Copy the final Vercel HTTPS origin into both Render origin variables and redeploy the backend. Check registration, login, job posting, quotation, hiring, and direct refresh on a nested frontend route.
+1. Sign in to [Vercel](https://vercel.com/) and import `Shivam-01-hub/KaamMitra` from GitHub. Keep the project root as the repository root. Vercel detects Vite; use build command `npm run build` and output directory `dist`. Record the assigned `.vercel.app` hostname for the Render origin settings above.
+2. Set `VITE_API_BASE_URL` to the Render API URL ending in `/api`. Set it for Production (and Preview if needed), then deploy or redeploy.
+3. `VITE_` variables are embedded in browser code at build time. Put only the public API base URL there, never credentials or secrets.
+4. If you add a Vercel custom domain, copy its exact HTTPS origin into both Render origin variables and redeploy the backend. Check registration, login, job posting, quotation, hiring, and direct refresh on a nested frontend route.
 
 ### Production environment variables
 
